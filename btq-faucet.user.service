@@ -1,0 +1,20 @@
+# User unit (no sudo needed; oasis has linger). Replaces the disabled
+# system unit /etc/systemd/system/btq-faucet.service. 2026-12-08.
+[Unit]
+Description=BTQ Faucet (v0.6.0-testnet)
+After=btqd.service
+Wants=btqd.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/oasis/projects/btq-faucet
+ExecStart=/home/oasis/.nvm/versions/node/v23.3.0/bin/node server/server.js
+EnvironmentFile=/home/oasis/projects/btq-faucet/server/.env
+Environment=NODE_ENV=production
+Environment=PORT=8008
+Restart=on-failure
+RestartSec=10
+MemoryMax=512M
+
+[Install]
+WantedBy=default.target
