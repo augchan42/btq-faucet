@@ -108,12 +108,18 @@ function computeAccrued(activeSeconds) {
 // - SegWit mainnet: starts with 'btq1q' (bech32)
 // - Legacy testnet: starts with 'm' or 'n' (but shorter than Dilithium)
 // - Legacy mainnet: starts with 'B'
+// - Dilithium5 P2MR (v0.6.0-testnet+): bech32m, 'tbtq1z' / 'btq1z'
 
 function getAddressType(address) {
   if (!address || typeof address !== 'string') return null;
 
   // Dilithium addresses (base58, longer ~50 chars)
   if (/^[nd][a-km-zA-HJ-NP-Z1-9]{40,60}$/.test(address)) {
+    return 'dilithium';
+  }
+
+  // Dilithium5 P2MR addresses (bech32m, witness v2)
+  if (/^(tbtq1z|btq1z)[a-z0-9]{38,}$/.test(address)) {
     return 'dilithium';
   }
 
@@ -130,8 +136,12 @@ function getAddressType(address) {
   return null;
 }
 
-function validateAddress(address) {
-  return getAddressType(address) !== null;
+// The node is the authority on what this chain accepts: a prefix pattern
+// fell behind when v0.6.0 moved Dilithium addresses to bech32m.
+async function validateAddress(address) {
+  if (!address || typeof address !== 'string') return false;
+  const result = await btqRPC('validateaddress', [address]);
+  return result.isvalid === true;
 }
 
 // Verify hCaptcha token
@@ -260,7 +270,7 @@ app.post('/api/mining/start', async (req, res) => {
   try {
     const { address, captchaToken } = req.body;
 
-    if (!validateAddress(address)) {
+    if (!(await validateAddress(address))) {
       return res.status(400).json({ error: 'Invalid address' });
     }
 
