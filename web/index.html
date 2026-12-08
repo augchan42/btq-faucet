@@ -417,6 +417,22 @@
       color: rgba(255, 255, 255, 0.5);
     }
 
+    /* Faucet donation address */
+    .donate {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .donate code {
+      display: block;
+      margin-top: 6px;
+      color: var(--primary);
+      word-break: break-all;
+      user-select: all;
+    }
+
     /* Technical details */
     .tech-details {
       margin: 16px 0;
@@ -727,6 +743,11 @@
     <div id="message" class="message">
       <button class="dismiss" id="dismiss-btn">&times;</button>
       <span id="message-text"></span>
+    </div>
+
+    <div id="donate" class="donate" hidden>
+      Keep the faucet running: send testnet BTQ to
+      <code id="faucet-address"></code>
     </div>
 
     <footer>

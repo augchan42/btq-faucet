@@ -334,6 +334,7 @@ async function sendTx(address, amount, fee) {
 app.get('/api/config', (req, res) => {
   res.json({
     captchaSiteKey: CONFIG.HCAPTCHA_SITEKEY || null,
+    faucetAddress: CONFIG.FAUCET_ADDRESS || null,
     minClaim: CONFIG.MIN_CLAIM,
     rewardPerMinute: CONFIG.REWARD_PER_MINUTE
   });
@@ -567,13 +568,15 @@ app.get('/api/health', apiLimiter, async (req, res) => {
     if (isAuthorized) {
       res.json({
         status: 'ok',
+        address: CONFIG.FAUCET_ADDRESS,
         balance: balance,
         rpc: 'ok',
         walletLoaded: true,
         walletUnlocked: !walletInfo.unlocked_until || walletInfo.unlocked_until > 0
       });
     } else {
-      res.json({ status: 'ok' });
+      // The address is public (it is where donations go), so it is not gated.
+      res.json({ status: 'ok', address: CONFIG.FAUCET_ADDRESS });
     }
   } catch (error) {
     console.error('Health check error:', error);

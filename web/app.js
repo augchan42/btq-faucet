@@ -653,6 +653,11 @@ async function initialize() {
     const configResponse = await fetch('/api/config');
     const config = await configResponse.json();
 
+    if (config.faucetAddress) {
+      document.getElementById('faucet-address').textContent = config.faucetAddress;
+      document.getElementById('donate').hidden = false;
+    }
+
     if (config.captchaSiteKey) {
       captchaEnabled = true;
       // Wait for hCaptcha to load, then render explicitly
