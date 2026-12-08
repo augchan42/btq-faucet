@@ -1,0 +1,16 @@
+[Unit]
+Description=BTQ daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/home/oasis/projects/btq-core/src/btqd \
+            -conf=/home/oasis/.btq/btq.conf \
+            -datadir=/home/oasis/.btq \
+            -testnet
+Type=simple
+Restart=on-failure
+TimeoutStopSec=600
+
+[Install]
+WantedBy=default.target
