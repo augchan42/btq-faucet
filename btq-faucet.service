@@ -13,24 +13,23 @@ After=network.target
 
 [Service]
 Type=simple
-User=www-data
-Group=www-data
-WorkingDirectory=/var/www/btq-faucet
-ExecStart=/usr/bin/node server/server.js
+User=oasis
+Group=oasis
+WorkingDirectory=/home/oasis/projects/btq-faucet
+ExecStart=/home/oasis/.nvm/versions/node/v23.3.0/bin/node server/server.js
 Restart=on-failure
 RestartSec=10
 
 # Environment
 Environment=NODE_ENV=production
 Environment=PORT=8008
-EnvironmentFile=/var/www/btq-faucet/.env
+EnvironmentFile=/home/oasis/projects/btq-faucet/server/.env
 
 # Security hardening
 NoNewPrivileges=true
 ProtectSystem=strict
-ProtectHome=true
 PrivateTmp=true
-ReadWritePaths=/var/www/btq-faucet
+ReadWritePaths=/home/oasis/projects/btq-faucet
 
 # Resource limits
 MemoryMax=512M

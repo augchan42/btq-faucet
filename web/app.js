@@ -72,8 +72,8 @@ function isValidBTQAddress(address) {
     return true;
   }
 
-  // SegWit bech32 addresses
-  if (/^(tbtq1q|btq1q)[a-z0-9]{38,}$/.test(address)) {
+  // SegWit bech32 and Dilithium5 P2MR bech32m (v0.6.0+) addresses
+  if (/^(tbtq1q|btq1q|tbtq1z|btq1z)[a-z0-9]{38,}$/.test(address)) {
     return true;
   }
 
