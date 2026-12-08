@@ -4,3 +4,5 @@ node_modules/
 .env
 .env.production
 *.log
+.env.bak*
+server/.env.bak*
